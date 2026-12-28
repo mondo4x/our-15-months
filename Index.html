@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#171116">
+
+<title>15 Months of Us | My Love</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+
+  --bg:#171116;
+
+  --panel:#211820;
+
+  --gold:#d9bd91;
+
+  --cream:#f4e9d9;
+
+  --muted:#bcaeae;
+
+  --rose:#bd818e;
+
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+  margin:0;background:var(--bg);color:var(--cream);
+
+  font-family:'DM Sans',sans-serif;font-weight:300;
+
+  overflow-x:hidden;
+
+}
+
+button{font:inherit;cursor:pointer}
+
+h1,h2,h3,.serif{
+
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+
+}
+
+a{color:inherit}
+
+.gold{color:var(--gold)}
+
+.eyebrow{
+
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+
+  color:var(--gold);
+
+}
+
+.container{width:min(900px,90%);margin:auto}
+
+.section{padding:95px 0;text-align:center}
+
+.section h2{font-size:clamp(38px,8vw,58px);margin:12px 0}
+
+.section-intro{color:var(--muted);line-height:1.9;max-width:520px;margin:0 auto 35px}
+
+.line{width:55px;height:1px;background:var(--gold);margin:22px auto}
+
+.btn{
+
+  border:1px solid var(--gold);background:var(--gold);
+
+  color:#20151a;padding:14px 25px;border-radius:3px;
+
+  letter-spacing:1px;font-size:11px;text-transform:uppercase;
+
+  transition:.3s;
+
+}
+
+.btn:hover{background:transparent;color:var(--gold)}
+
+.btn-outline{background:transparent;color:var(--gold)}
+
+/* Opening */
+
+#intro{
+
+  position:fixed;inset:0;z-index:100;
+
+  display:flex;align-items:center;justify-content:center;
+
+  text-align:center;padding:25px;
+
+  background:
+
+    radial-gradient(ellipse at 50% 40%,#53343d 0%,#291b25 42%,#171116 100%);
+
+  transition:opacity 1s,visibility 1s;
+
+}
+
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.intro-inner{max-width:500px}
+
+.intro-heart{font-size:36px;color:var(--gold);animation:pulse 2s infinite}
+
+#intro h1{font-size:clamp(54px,12vw,85px);line-height:.95;margin:25px 0}
+
+#intro p{color:#ddc9c4;line-height:1.9;font-size:13px}
+
+@keyframes pulse{50%{transform:scale(1.18);opacity:.65}}
+
+/* Petals */
+
+.petal{
+
+  position:fixed;top:-30px;z-index:20;pointer-events:none;
+
+  color:#c68b99;opacity:.6;animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+  to{transform:translateY(110vh) rotate(540deg);opacity:0}
+
+}
+
+/* Hero */
+
+header{
+
+  min-height:95vh;display:flex;align-items:center;justify-content:center;
+
+  text-align:center;padding:110px 20px 80px;
+
+  background:
+
+    linear-gradient(#17111666,#171116dd),
+
+    radial-gradient(ellipse at 50% 35%,#68434b,#251a23 65%,#171116);
+
+  position:relative;overflow:hidden;
+
+}
+
+header:after{
+
+  content:"";position:absolute;inset:20px;
+
+  border:1px solid #d9bd9140;pointer-events:none;
+
+}
+
+.hero-content{position:relative;z-index:1;max-width:650px}
+
+.hero-content h1{
+
+  font-size:clamp(65px,14vw,110px);line-height:.83;
+
+  margin:30px 0;color:var(--cream);
+
+}
+
+.hero-content h1 em{color:var(--gold)}
+
+.hero-sub{font-size:13px;line-height:2;color:#e0ceca}
+
+.hero-date{margin:35px 0 25px;color:var(--gold);letter-spacing:3px;font-size:10px}
+
+.scroll-note{position:absolute;bottom:35px;left:0;right:0;color:#c5a8a5;font-size:9px;letter-spacing:3px}
+
+/* Navigation */
+
+nav{
+
+  position:sticky;top:0;z-index:30;
+
+  background:#171116ed;backdrop-filter:blur(12px);
+
+  border-bottom:1px solid #ffffff13;
+
+  display:flex;justify-content:center;gap:24px;
+
+  padding:17px 8px;overflow-x:auto;
+
+}
+
+nav a{text-decoration:none;font-size:10px;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+
+nav a:hover{color:var(--gold)}
+
+/* Story */
+
+.timeline{max-width:600px;margin:45px auto 0;text-align:left}
+
+.event{
+
+  border-left:1px solid #9b7867;padding:0 0 40px 28px;position:relative;
+
+}
+
+.event:before{
+
+  content:"";position:absolute;left:-5px;top:5px;
+
+  width:9px;height:9px;border-radius:50%;background:var(--gold);
+
+}
+
+.event h3{font-size:27px;margin:0 0 8px;color:var(--gold)}
+
+.event p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+
+/* Gallery */
+
+.gallery{
+
+  display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+
+  max-width:680px;margin:35px auto;
+
+}
+
+.photo{
+
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+
+  background:linear-gradient(145deg,#69444e,#30212c 70%);
+
+  border:1px solid #d9bd9130;
+
+  display:flex;align-items:center;justify-content:center;
+
+}
+
+.photo:nth-child(even){transform:translateY(20px)}
+
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+
+.photo span{
+
+  font-family:'Cormorant Garamond',serif;font-size:22px;
+
+  color:#f4e9d9;position:relative;z-index:1;padding:15px;
+
+}
+
+.photo img:not([src=""]) + span{display:none}
+
+.photo small{
+
+  position:absolute;bottom:13px;left:0;right:0;
+
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+
+  color:#fff;z-index:2;text-shadow:0 1px 5px #000;
+
+}
+
+/* Reasons */
+
+.reasons{
+
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+
+  max-width:650px;margin:35px auto;
+
+}
+
+.reason{
+
+  min-height:105px;background:var(--panel);
+
+  border:1px solid #d9bd9128;color:var(--gold);
+
+  padding:18px 8px;border-radius:5px;
+
+  transition:.3s;
+
+}
+
+.reason:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+.reason .heart{font-size:24px;display:block;margin-bottom:9px}
+
+.reason small{font-size:9px;letter-spacing:1px}
+
+#reason-result{
+
+  max-width:460px;margin:20px auto;min-height:95px;
+
+  color:var(--cream);font-family:'Cormorant Garamond',serif;
+
+  font-size:25px;font-style:italic;line-height:1.5;
+
+}
+
+/* Letter */
+
+.letter{
+
+  max-width:590px;margin:35px auto 0;
+
+  background:#f0e4d4;color:#45302f;padding:35px 27px;
+
+  text-align:left;position:relative;
+
+  box-shadow:0 15px 55px #0005;
+
+}
+
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #9f8062}
+
+.letter-content{position:relative;z-index:1}
+
+.letter h3{font-size:37px;color:#815a54;margin:0 0 18px}
+
+.letter p{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.7}
+
+.letter-sign{text-align:right;font-style:italic;color:#815a54}
+
+/* Secret */
+
+.secret-box{
+
+  max-width:490px;margin:35px auto 0;padding:30px 20px;
+
+  border:1px solid #d9bd9140;background:var(--panel);
+
+}
+
+#secret-message{display:none;margin-top:25px;font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.5;color:var(--gold)}
+
+/* Ending */
+
+#forever{
+
+  background:radial-gradient(ellipse at center,#4b303b,#171116 70%);
+
+  padding:110px 20px;text-align:center;
+
+}
+
+#forever h2{font-size:clamp(55px,12vw,85px);line-height:.95}
+
+#forever p{color:var(--muted);font-size:13px;line-height:2;max-width:440px;margin:25px auto}
+
+footer{padding:30px;text-align:center;color:#9d858a;font-size:9px;letter-spacing:2px}
+
+.music{
+
+  position:fixed;right:16px;bottom:17px;z-index:40;
+
+  width:46px;height:46px;border-radius:50%;
+
+  border:1px solid var(--gold);background:#241922;color:var(--gold);
+
+  font-size:18px;box-shadow:0 5px 20px #0006;
+
+}
+
+@media(min-width:700px){
+
+  .gallery{grid-template-columns:repeat(3,1fr)}
+
+  .photo:nth-child(even){transform:none}
+
+}
+
+@media(max-width:380px){
+
+  nav{gap:15px}
+
+  .reasons{gap:7px}
+
+  .reason{padding:14px 4px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- OPENING SURPRISE -->
+
+<div id="intro">
+
+  <div class="intro-inner">
+
+    <div class="intro-heart">♥</div>
+
+    <div class="eyebrow">A little something for you</div>
+
+    <h1>My<br><em>Love.</em></h1>
+
+    <p>I've made a little world for us.<br>Take my hand and come inside.</p>
+
+    <button class="btn" onclick="enterSite()">Open your surprise ♥</button>
+
+  </div>
+
+</div>
+
+<!-- HERO -->
+
+<header id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">Our story · Est. 27 September 2025</div>
+
+    <h1>15 Months<br>of <em>Us.</em></h1>
+
+    <p class="hero-sub">
+
+      To my favourite person in the world.<br>
+
+      Every love story is special, but ours will always be my favourite.
+
+    </p>
+
+    <div class="line"></div>
+
+    <div class="hero-date">27 SEPTEMBER 2025 · FOREVER</div>
+
+    <a href="#story" class="btn btn-outline" style="display:inline-block;text-decoration:none">Explore our story</a>
+
+  </div>
+
+  <div class="scroll-note">SCROLL DOWN · THERE IS MORE</div>
+
+</header>
+
+<nav>
+
+  <a href="#home">HOME</a>
+
+  <a href="#story">OUR STORY</a>
+
+  <a href="#memories">MEMORIES</a>
+
+  <a href="#reasons">15 REASONS</a>
+
+  <a href="#letter">MY LETTER</a>
+
+  <a href="#secret">SECRET</a>
+
+</nav>
+
+<!-- STORY -->
+
+<section class="section" id="story">
+
+  <div class="container">
+
+    <div class="eyebrow">Chapter one</div>
+
+    <h2>How it <em class="gold">all began.</em></h2>
+
+    <div class="line"></div>
+
+    <p class="section-intro">
+
+      Some people walk into your life and quietly become your favourite part of it.
+
+      This is our story, and I'm grateful that I get to be part of it.
+
+    </p>
+
+    <div class="timeline">
+
+      <div class="event">
+
+        <h3>27 September 2025</h3>
+
+        <p>The beginning of our official journey. A date that will always have a special place in my heart.</p>
+
+      </div>
+
+      <div class="event">
+
+        <h3>Our little moments</h3>
+
+        <p>The conversations, the laughter, the calls, the smiles and all the ordinary moments that became extraordinary because they included you.</p>
+
+      </div>
+
+      <div class="event">
+
+        <h3>Through everything</h3>
+
+        <p>Learning, growing, understanding and finding new ways to love each other. Every chapter has something to teach us.</p>
+
+      </div>
+
+      <div class="event">
+
+        <h3>15 months later</h3>
+
+        <p>Here we are. Still writing our story, still making memories, and still with so much more ahead of us.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="section" id="memories" style="background:#1d161d">
+
+  <div class="container">
+
+    <div class="eyebrow">Chapter two</div>
+
+    <h2>Our little <em class="gold">gallery.</em></h2>
+
+    <div class="line"></div>
+
+    <p class="section-intro">
+
+      A few spaces for the moments I wish I could keep on replay forever.
+
+      Replace these placeholders with your favourite photographs.
+
+    </p>
+
+    <div class="gallery">
+
+      <div class="photo">
+
+        <img src="photos/photo1.jpg" alt="Our first favourite memory" onerror="this.style.display='none'">
+
+        <span>Our beginning ♥</span><small>Memory 01</small>
+
+      </div>
+
+      <div class="photo">
+
+        <img src="photos/photo2.jpg" alt="A favourite picture together" onerror="this.style.display='none'">
+
+        <span>Your beautiful smile</span><small>Memory 02</small>
+
+      </div>
+
+      <div class="photo">
+
+        <img src="photos/photo3.jpg" alt="A special day" onerror="this.style.display='none'">
+
+        <span>A day to remember</span><small>Memory 03</small>
+
+      </div>
+
+      <div class="photo">
+
+        <img src="photos/photo4.jpg" alt="A special moment" onerror="this.style.display='none'">
+
+        <span>Just us</span><small>Memory 04</small>
+
+      </div>
+
+      <div class="photo">
+
+        <img src="photos/photo5.jpg" alt="A happy memory" onerror="this.style.display='none'">
+
+        <span>My favourite person</span><small>Memory 05</small>
+
+      </div>
+
+      <div class="photo">
+
+        <img src="photos/photo6.jpg" alt="A memory to treasure" onerror="this.style.display='none'">
+
+        <span>To many more</span><small>Memory 06</small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 15 REASONS -->
+
+<section class="section" id="reasons">
+
+  <div class="container">
+
+    <div class="eyebrow">Chapter three</div>
+
+    <h2>15 reasons <em class="gold">I love you.</em></h2>
+
+    <div class="line"></div>
+
+    <p class="section-intro">Each little heart holds a reason. Tap them one by one.</p>
+
+    <div class="reasons" id="reasons-grid"></div>
+
+    <div id="reason-result">Choose a heart, my love. ♥</div>
+
+  </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="section" id="letter" style="background:#1d161d">
+
+  <div class="container">
+
+    <div class="eyebrow">Chapter four</div>
+
+    <h2>A letter <em class="gold">to you.</em></h2>
+
+    <div class="line"></div>
+
+    <p class="section-intro">Some things deserve more than a text message.</p>
+
+    <button class="btn" onclick="revealLetter()" id="letter-button">Unfold your letter ♥</button>
+
+    <div class="letter" id="letter-paper" style="display:none">
+
+      <div class="letter-content">
+
+        <h3>My love,</h3>
+
+        <p>
+
+          Fifteen months. Sometimes I stop and think about how beautiful
+
+          it is that two people can become such an important part of
+
+          each other's lives.
+
+        </p>
+
+        <p>
+
+          I want you to know how much you mean to me. I appreciate your
+
+          heart, your smile, your personality and all the little things
+
+          that make you the person I fell in love with.
+
+        </p>
+
+        <p>
+
+          I know that our journey isn't about being perfect. It's about
+
+          learning, growing, understanding one another and choosing
+
+          to keep building something beautiful together.
+
+        </p>
+
+        <p>
+
+          I want more memories, more adventures, more laughter, more
+
+          late-night conversations and more moments where I get to
+
+          remind you how special you are to me.
+
+        </p>
+
+        <p>
+
+          Thank you for being part of my life. If I could choose again,
+
+          I'd still want the opportunity to write this story with you.
+
+        </p>
+
+        <p class="letter-sign">
+
+          All my love,<br>
+
+          Your lover. ♥
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SECRET MESSAGE -->
+
+<section class="section" id="secret">
+
+  <div class="container">
+
+    <div class="eyebrow">A little secret</div>
+
+    <h2>Something <em class="gold">just for you.</em></h2>
+
+    <div class="line"></div>
+
+    <p class="section-intro">Not everything needs to be seen at first glance. Some things are meant to be discovered.</p>
+
+    <div class="secret-box">
+
+      <div style="font-size:35px;color:var(--gold)">♡</div>
+
+      <p style="color:var(--muted);font-size:12px;line-height:1.8">
+
+        My love, there is one more thing I want you to know...
+
+      </p>
+
+      <button class="btn btn-outline" onclick="revealSecret()">Unlock your secret message</button>
+
+      <div id="secret-message">
+
+        In a world full of people, somehow I found you.<br>
+
+        And out of all the things life could give me,<br>
+
+        one of my favourite gifts is getting to love you. ♥
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section id="forever">
+
+  <div class="eyebrow">Our story is far from over</div>
+
+  <h2>Here's to<br><em class="gold">forever.</em></h2>
+
+  <div class="line"></div>
+
+  <p>
+
+    Fifteen months down. A lifetime of possibilities ahead.
+
+    I can't promise that every day will be perfect,
+
+    but I hope I get to keep choosing you through all of them.
+
+  </p>
+
+  <div style="font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--gold);font-style:italic">
+
+    I love you, My Love.
+
+  </div>
+
+  <div style="margin-top:35px;color:var(--muted);font-size:10px;letter-spacing:3px">
+
+    27 · 09 · 2025
+
+  </div>
+
+  <div style="font-size:28px;margin-top:30px;color:var(--rose)">♥</div>
+
+</section>
+
+<footer>
+
+  MADE WITH LOVE · FOR MY LOVE · ALWAYS
+
+</footer>
+
+<!-- OPTIONAL MUSIC: Upload a music.mp3 file to the website root -->
+
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+
+<button class="music" id="music-button" aria-label="Play or pause music" onclick="toggleMusic()">♫</button>
+
+<script>
+
+const reasons = [
+
+  "Your beautiful smile makes my day brighter.",
+
+  "I love the person you are.",
+
+  "You make ordinary moments feel special.",
+
+  "Your laugh is one of my favourite sounds.",
+
+  "I love how you make me feel.",
+
+  "I admire your strength.",
+
+  "I love our conversations.",
+
+  "You give me reasons to smile.",
+
+  "I love your beautiful heart.",
+
+  "You make distance feel a little smaller.",
+
+  "I love discovering new things about you.",
+
+  "I love the memories we are making.",
+
+  "You inspire me to become better.",
+
+  "I love having you in my future.",
+
+  "Because you're you, and that's my favourite reason."
+
+];
+
+const grid = document.getElementById('reasons-grid');
+
+reasons.forEach((reason,index)=>{
+
+  const button=document.createElement('button');
+
+  button.className='reason';
+
+  button.innerHTML='<span class="heart">♡</span><small>REASON '+(index+1)+'</small>';
+
+  button.onclick=()=>{
+
+    document.getElementById('reason-result').textContent=reason;
+
+    button.querySelector('.heart').textContent='♥';
+
+  };
+
+  grid.appendChild(button);
+
+});
+
+function enterSite(){
+
+  document.getElementById('intro').classList.add('hidden');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  for(let i=0;i<12;i++) createPetal();
+
+}
+
+function revealLetter(){
+
+  document.getElementById('letter-paper').style.display='block';
+
+  document.getElementById('letter-button').style.display='none';
+
+}
+
+function revealSecret(){
+
+  const message=document.getElementById('secret-message');
+
+  message.style.display='block';
+
+  message.scrollIntoView({behavior:'smooth',block:'center'});
+
+}
+
+function createPetal(){
+
+  const petal=document.createElement('div');
+
+  petal.className='petal';
+
+  petal.textContent=Math.random()>.5?'♥':'✿';
+
+  petal.style.left=Math.random()*100+'vw';
+
+  petal.style.fontSize=(10+Math.random()*14)+'px';
+
+  petal.style.animationDuration=(5+Math.random()*6)+'s';
+
+  document.body.appendChild(petal);
+
+  setTimeout(()=>petal.remove(),12000);
+
+}
+
+setInterval(createPetal,1800);
+
+const music=document.getElementById('music');
+
+const musicButton=document.getElementById('music-button');
+
+function toggleMusic(){
+
+  if(music.paused){
+
+    music.play().then(()=>{
+
+      musicButton.textContent='Ⅱ';
+
+    }).catch(()=>{
+
+      alert('Add your own music.mp3 file to the website folder first.');
+
+    });
+
+  }else{
+
+    music.pause();
+
+    musicButton.textContent='♫';
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
